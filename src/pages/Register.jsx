@@ -1,0 +1,11 @@
+import { Navigate } from 'react-router-dom'
+
+export default function Register() {
+  return (
+    <Navigate
+      to="/"
+      replace
+      state={{ openAuthModal: true, authMode: 'register' }}
+    />
+  )
+}

@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /*
+     * Sticky skyscraper ads: pin under sticky Navbar only — category pills scroll away.
+     * Tweak if navbar padding/rows change (~4.5–5.5rem for single-row lg header).
+     */
+    --layout-sticky-sidebar-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-text-primary antialiased;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --layout-sticky-sidebar-top: 5.25rem;
+  }
+}
+
+/* Category pills strip: readable horizontal scroll on narrow widths */
+.scrollbar-pills {
+  scrollbar-width: thin;
+  scrollbar-color: #d4b8a8 #fff8f2;
+}
+
+.scrollbar-pills::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-pills::-webkit-scrollbar-track {
+  @apply rounded-full bg-background;
+}
+
+.scrollbar-pills::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-border hover:bg-border-hover;
+}
+
+@media (min-width: 1024px) {
+  .sticky-sidebar-ads {
+    position: sticky;
+    top: var(--layout-sticky-sidebar-top);
+    z-index: 20;
+  }
+}
